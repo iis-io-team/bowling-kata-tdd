@@ -13,11 +13,13 @@ public class Game {
 
 	public int score() {
 		int score = 0;
-		for (int roll = 0; roll < 20; roll++) {
+		int roll = 0;
+		for (int frame = 0; frame < 10; frame++) {
 			if(isSpare(roll)) {
 				score += rolls[roll + 2];
 			}
-			score += rolls[roll];
+			score += rolls[roll] + rolls[roll + 1];
+			roll += 2;
 		}
 		return score;
 	}
