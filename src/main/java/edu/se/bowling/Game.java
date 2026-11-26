@@ -2,21 +2,27 @@ package edu.se.bowling;
 
 public class Game {
 
-	private int[] rolls = new int[21];
-	private int currentFrame = 0;
+	private static final int PINS_COUNT = 10;
+	private static final int MAX_ROLLS_COUNT = 21;
+	private int[] rolls = new int[MAX_ROLLS_COUNT];
+	private int currentRoll = 0;
 
 	public void roll(int pins) {
-		rolls[currentFrame++] = pins;
+		rolls[currentRoll++] = pins;
 	}
 
 	public int score() {
 		int score = 0;
-		for (int i = 0; i < 20; i++) {
-			if(rolls[i] + rolls[i + 1] == 10) {
-				score += rolls[i + 2];
+		for (int roll = 0; roll < 20; roll++) {
+			if(isSpare(roll)) {
+				score += rolls[roll + 2];
 			}
-			score += rolls[i];
+			score += rolls[roll];
 		}
 		return score;
+	}
+
+	private boolean isSpare(int rollIdx) {
+		return rolls[rollIdx] + rolls[rollIdx + 1] == PINS_COUNT;
 	}
 }
