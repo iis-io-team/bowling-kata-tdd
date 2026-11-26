@@ -2,6 +2,8 @@ package edu.se.bowling;
 
 public class Game {
 
+	private static final int ROLLS_IN_REGULAR_FRAME = 2;
+	private static final int FRAMES_COUNT = 10;
 	private static final int PINS_COUNT = 10;
 	private static final int MAX_ROLLS_COUNT = 21;
 	private int[] rolls = new int[MAX_ROLLS_COUNT];
@@ -14,12 +16,12 @@ public class Game {
 	public int score() {
 		int score = 0;
 		int roll = 0;
-		for (int frame = 0; frame < 10; frame++) {
+		for (int frame = 0; frame < FRAMES_COUNT; frame++) {
 			if(isSpare(roll)) {
-				score += rolls[roll + 2];
+				score += rolls[roll + ROLLS_IN_REGULAR_FRAME];
 			}
 			score += rolls[roll] + rolls[roll + 1];
-			roll += 2;
+			roll += ROLLS_IN_REGULAR_FRAME;
 		}
 		return score;
 	}
