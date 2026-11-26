@@ -45,6 +45,15 @@ public class BowlingGameTest {
 		assertEquals(13, g.score());
 	}
 	
+	@Test
+	public void testStrikeGameScoresStrikeBonus() {
+		g.roll(10); // strike
+		g.roll(3); 
+		g.roll(4);
+		rollMany(16, 0);
+		assertEquals(24, g.score());
+	}
+	
 	private void rollSpare() {
 		g.roll(5);
 		g.roll(5);

@@ -17,11 +17,16 @@ public class Game {
 		int score = 0;
 		int roll = 0;
 		for (int frame = 0; frame < FRAMES_COUNT; frame++) {
-			if(isSpare(roll)) {
-				score += rolls[roll + ROLLS_IN_REGULAR_FRAME];
+			if(rolls[roll] == PINS_COUNT) {
+				score += PINS_COUNT + rolls[roll + 1] + rolls[roll + 2];
+				roll += 1;
+			} else if (isSpare(roll)) {
+				score += PINS_COUNT + rolls[roll + ROLLS_IN_REGULAR_FRAME];
+				roll += ROLLS_IN_REGULAR_FRAME;
+			} else {
+				score += rolls[roll] + rolls[roll + 1];
+				roll += ROLLS_IN_REGULAR_FRAME;
 			}
-			score += rolls[roll] + rolls[roll + 1];
-			roll += ROLLS_IN_REGULAR_FRAME;
 		}
 		return score;
 	}
