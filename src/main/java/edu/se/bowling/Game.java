@@ -13,6 +13,8 @@ public class Game {
 		int score = 0;
 		int roll = 0;
 		for (int frame = 0; frame < 10; frame++) {
+			if (rolls[roll] + rolls[roll + 1] == 10)
+				score += rolls[roll + 2];
 			score += rolls[roll] + rolls[roll + 1];
 			roll += 2;
 		}
