@@ -16,8 +16,8 @@ public class Game {
 		int score = 0;
 		int roll = 0;
 		for (int frame = 0; frame < FRAMES_COUNT; frame++) {
-			if (rolls[roll] == PINS_COUNT) {
-				score += PINS_COUNT + rolls[roll + 1] + rolls[roll + 2];
+			if (isStrike(roll)) {
+				score += PINS_COUNT + strikeBonus(roll);
 				roll++;
 			} else if (isSpare(roll)) {
 				score += PINS_COUNT + spareBonus(roll);
@@ -28,6 +28,14 @@ public class Game {
 			}
 		}
 		return score;
+	}
+
+	private int strikeBonus(int firstRollInFrameIdx) {
+		return rolls[firstRollInFrameIdx + 1] + rolls[firstRollInFrameIdx + 2];
+	}
+
+	private boolean isStrike(int firstRollInFrameIdx) {
+		return rolls[firstRollInFrameIdx] == PINS_COUNT;
 	}
 
 	private int spareBonus(int firstRollInFrameIdx) {
